@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FCF9F2; /* Cream */
+  --foreground: #1A1A1A; /* Charcoal */
+  --dookki-orange: #E95D2A;
+  --dookki-orange-light: #FF8357;
+  --dookki-orange-dark: #C64315;
+  --dookki-cream: #FCF9F2;
+  --dookki-cream-dark: #F3ECE0;
+  --dookki-charcoal: #1A1A1A;
+  --dookki-gray: #7A7A7A;
+  --dookki-gold: #C5A880; /* Soft luxury gold, matching Korean bronze tableware */
+  
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-outfit);
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-dookki-orange: var(--dookki-orange);
+  --color-dookki-orange-light: var(--dookki-orange-light);
+  --color-dookki-orange-dark: var(--dookki-orange-dark);
+  --color-dookki-cream: var(--dookki-cream);
+  --color-dookki-cream-dark: var(--dookki-cream-dark);
+  --color-dookki-charcoal: var(--dookki-charcoal);
+  --color-dookki-gray: var(--dookki-gray);
+  --color-dookki-gold: var(--dookki-gold);
+  
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  
+  --animate-steam-slow: steam-slow 8s ease-in-out infinite;
+  --animate-steam-medium: steam-medium 6s ease-in-out infinite;
+  --animate-float-slow: float-slow 12s ease-in-out infinite;
+  --animate-float-medium: float-medium 8s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 3s ease-in-out infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+
+  @keyframes steam-slow {
+    0% {
+      transform: translateY(10px) translateX(0) scale(0.9);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.3;
+    }
+    50% {
+      transform: translateY(-40px) translateX(8px) scale(1.1);
+      opacity: 0.15;
+    }
+    100% {
+      transform: translateY(-80px) translateX(-4px) scale(1.3);
+      opacity: 0;
+    }
+  }
+
+  @keyframes steam-medium {
+    0% {
+      transform: translateY(10px) translateX(0) scale(0.95);
+      opacity: 0;
+    }
+    15% {
+      opacity: 0.4;
+    }
+    50% {
+      transform: translateY(-50px) translateX(-10px) scale(1.15);
+      opacity: 0.2;
+    }
+    100% {
+      transform: translateY(-100px) translateX(5px) scale(1.4);
+      opacity: 0;
+    }
+  }
+
+  @keyframes float-slow {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-15px) rotate(5deg);
+    }
+  }
+
+  @keyframes float-medium {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-10px) rotate(-4deg);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 0.3;
+      box-shadow: 0 0 15px 2px rgba(233, 93, 42, 0.2);
+    }
+    50% {
+      opacity: 0.6;
+      box-shadow: 0 0 25px 8px rgba(233, 93, 42, 0.4);
+    }
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dookki-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--dookki-orange-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dookki-orange);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(252, 249, 242, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(233, 93, 42, 0.1);
+}
+
+.glass-panel-dark {
+  background: rgba(26, 26, 26, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 131, 87, 0.15);
+}
+
+/* Paper Texture overlay */
+.paper-texture {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0),
+                    radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+/* Lenis smooth scrolling configuration */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overflow: clip;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
