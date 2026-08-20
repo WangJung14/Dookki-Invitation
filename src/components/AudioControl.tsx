@@ -14,7 +14,7 @@ export default function AudioControl({ playMusic }: AudioControlProps) {
 
   // Initialize Audio
   useEffect(() => {
-    const audio = new Audio('/static/audio-bg/Ta Là Của Nhau - Đông Nhi, Ông Cao Thắng  Lyrics Video - YEAH1 MUSIC.mp3');
+    const audio = new Audio('/static/audio-bg/music-bg.mp3');
     audio.loop = true;
     audio.volume = 0.45; // Increased volume
     audio.currentTime = 10; // Start playback from the 10th second
